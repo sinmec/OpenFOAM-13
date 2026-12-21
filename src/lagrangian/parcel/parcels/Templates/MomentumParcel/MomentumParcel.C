@@ -215,7 +215,7 @@ const Foam::vector Foam::MomentumParcel<ParcelType>::calcVelocity
     // Calculate the new velocity and the momentum transfer terms
     vector Unew = U_ + deltaU;
 
-    dUTrans -= massEff*deltaUcp;
+    dUTrans -= massEff*deltaUcp - (massEff - mass)*deltaU;
 
     Spu = dt*Fcp.Sp();
 
